@@ -29,16 +29,21 @@ default_language = "en"
 theme = "caret"
 
 compile_sass       = true
-build_search_index = false   # Caret uses its own lightweight client-side search
+build_search_index = false   # caret builds its own index (search.json)
 generate_feeds     = true
-feed_filenames     = ["atom.xml"]
+feed_filenames     = ["atom.xml", "search.json"]   # search.json powers the search overlay
 
 taxonomies = [
   { name = "tags", feed = true },
 ]
 
-[markdown.highlighting]
-theme = "github-dark"             # available themes: https://github.com/getzola/giallo?tab=readme-ov-file#themes
+[markdown]
+github_alerts    = true   # > [!NOTE] / [!TIP] / [!IMPORTANT] / [!WARNING] / [!CAUTION] callouts
+bottom_footnotes = true   # collect footnotes at the end of a post, with back links
+
+[markdown.highlighting]   # a light/dark pair, so code blocks follow the theme toggle
+light_theme = "github-light"   # themes: https://github.com/getzola/giallo?tab=readme-ov-file#themes
+dark_theme  = "github-dark"
 
 
 # ── Section 2: [extra] flat keys ────────────────────────────
@@ -98,6 +103,7 @@ count = 4
 [extra.identity]
 logo   = "msi"     # text after ~/  in the nav brand
 prompt = "msi"     # left side of terminal prompt: msi@msidev ~ $
+host   = "msidev"  # right side of terminal prompt
 name   = "Salman"  # used in hero: "Hey, I'm {name}."
 
 
@@ -120,7 +126,7 @@ label = "resume"
 
 # ── Section 5: Social links ──────────────────────────────────
 # Shown on homepage hero and resume page.
-# icon must be registered in templates/macros/icons.html.
+# icon must be one of the names in themes/caret/templates/components/icon.html.
 
 [[extra.socials]]
 label = "github"
@@ -234,7 +240,7 @@ authors = '<span class="me">M. Salman</span>, Iqra Tariq, Mishal Zulfiqar, Muqad
 tldr    = "A hierarchical ensemble that averages predictions within model families and learns cross-model weights to dynamically optimize deepfake detection performance across datasets."
 talk    = true
 cite    = """
-@inproceedings{@INPROCEEDINGS{awarenet2025,
+@inproceedings{awarenet2025,
   author={Salman, Muhammad and Tariq, Iqra and Zulfiqar, Mishal and Jalal, Muqadas and Aujla, Sami and Fatima, Sumbal},
   booktitle={International Conference on Energy, Power, Environment, Control and Computing (ICEPECC 2025)},
   title={AWARE-NET: adaptive weighted averaging for robust ensemble network in deepfake detection},
